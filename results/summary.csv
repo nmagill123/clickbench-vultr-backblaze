@@ -1,0 +1,10 @@
+run,compute,cold_sum_s,cold_median_s,repeat1_sum_s,repeat2_sum_s,best_repeat_sum_s,concurrent_qps,concurrent_error_ratio
+b2-single,Vultr EWR,1084.977,18.031,154.077,164.338,146.394,,
+b2-tuned,Vultr EWR,718.574,11.186,129.775,136.914,118.017,0.822,0.002
+b2-tuned-v2,Vultr EWR,130.191,1.284,33.088,30.699,30.059,,
+b2-partitioned,Vultr EWR,253.950,4.211,86.492,63.957,63.488,0.705,0.012
+s3-single,Vultr EWR,339.637,5.790,74.120,69.160,67.203,1.173,0.018
+b2-mergetree,Vultr EWR,164.448,1.898,113.132,93.583,88.695,,
+b2-mergetree-cached,Vultr EWR,143.427,1.486,21.515,20.580,20.475,,
+ec2-single,EC2 c6a.2xlarge,157.714,2.634,47.069,42.827,42.099,1.168,0.022
+ec2-partitioned,EC2 c6a.2xlarge,138.544,2.073,57.089,44.440,44.126,1.102,0.008

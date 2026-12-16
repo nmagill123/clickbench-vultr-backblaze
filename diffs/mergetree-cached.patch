@@ -1,0 +1,36 @@
+--- a/query
++++ b/query
+@@ -4,5 +4,5 @@
+ tx=$(<"$net/tx_bytes")
+ clickhouse-client --database=bench --time --format=Pretty --query_id="$QID" \
+-  --enable_filesystem_cache=0 --use_query_cache=0 \
++  --enable_filesystem_cache=1 --use_query_cache=0 \
+   --s3_use_adaptive_timeouts=0 --s3_request_timeout_ms=5000
+ rc=$?
+--- a/benchmark.sh
++++ b/benchmark.sh
+@@ -20,5 +20,5 @@
+ trap 'exit 130' INT TERM HUP
+ echo 'query_id,rx_bytes,tx_bytes,exit_code' > network.csv
+-echo 'query_id,type,query_duration_ms,read_rows,read_bytes,memory_usage,requests,errors,downloaded,marks,user_us,system_us,exception_code' > metrics.csv
++echo 'query_id,type,query_duration_ms,read_rows,read_bytes,memory_usage,requests,errors,downloaded,marks,user_us,system_us,cache_bytes,source_bytes,s3_us,exception_code' > metrics.csv
+ n=0
+ while IFS= read -r sql || [[ -n "$sql" ]]; do
+--- a/common.sh
++++ b/common.sh
+@@ -86,4 +86,7 @@
+ 
+ bench_flush_caches() {
++    test "$(systemctl is-active clickhouse-server)" = inactive || return 1
++    find /dev/shm/cb-mt -mindepth 1 -delete || return 1
++    echo "Cold reset $query_num $(date -u +%T)" >&2
+     sync
+     echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
+--- a/metrics.sql
++++ b/metrics.sql
+@@ -6,4 +6,5 @@
+ ProfileEvents['UserTimeMicroseconds'] AS user_us,
+ ProfileEvents['SystemTimeMicroseconds'] AS system_us,
++ProfileEvents['CachedReadBufferReadFromCacheBytes'] AS cache_bytes,ProfileEvents['CachedReadBufferReadFromSourceBytes'] AS source_bytes,ProfileEvents['S3ReadMicroseconds'] AS s3_us,
+ exception_code
+ FROM system.query_log

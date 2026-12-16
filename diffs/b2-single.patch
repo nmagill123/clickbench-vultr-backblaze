@@ -1,0 +1,7 @@
+--- a/clickhouse-datalake/create.sql
++++ b/clickhouse-datalake/create.sql
+@@ -107,3 +107,3 @@
+     CLID INTEGER NOT NULL
+ )
+-ENGINE = S3('https://clickhouse-public-datasets.s3.eu-central-1.amazonaws.com/hits_compatible/hits.parquet', NOSIGN);
++ENGINE = S3('https://s3.us-east-005.backblazeb2.com/YOUR_BUCKET/benchmarks/hits.parquet');

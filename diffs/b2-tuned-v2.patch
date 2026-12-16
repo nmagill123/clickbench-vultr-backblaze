@@ -1,0 +1,21 @@
+--- a/clickhouse-datalake/users.yaml
++++ b/clickhouse-datalake/users.yaml
+@@ -1,4 +1,9 @@
+ profiles:
+-    default: {}
++    default:
++        s3_use_adaptive_timeouts: 0
++        s3_request_timeout_ms: 5000
++        max_threads: 16
++        max_parsing_threads: 16
++        max_download_threads: 128
+ users:
+     default:
+--- a/clickhouse-datalake/install
++++ b/clickhouse-datalake/install
+@@ -43,3 +43,5 @@
+         max_size: $cache_max
+         cache_policy: LRU
++        boundary_alignment: 131072
++        reserve_granularity: 131072
+ YAML
